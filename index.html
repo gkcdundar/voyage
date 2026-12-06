@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family &amp; Personal Travel Guide Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F3EE;
+      --card: #FFFFFF;
+      --chip: #ECE8DF;
+      --ink: #26231F;
+      --muted: #7A746B;
+      --line: #D9D3C7;
+      --accent-link: #1E2B8F;
+      --coral: #FF7449;
+      --mustard: #C9B52E;
+      --lavender: #B9AFEF;
+      --blue: #6E93F2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      padding: 32px 18px 72px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 24px 12px 32px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4.5vw, 42px);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .lead {
+      max-width: 640px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent-link);
+      outline-offset: 1px;
+      background: var(--card);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--card);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.88;
+    }
+
+    button.secondary {
+      background: var(--chip);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    button.accent {
+      background: var(--accent-link);
+      border-color: var(--accent-link);
+      color: #FFFFFF;
+    }
+
+    .output-box {
+      width: 100%;
+      min-height: 260px;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .status {
+      font-size: 13px;
+      color: var(--accent-link);
+      font-weight: 500;
+      min-height: 20px;
+      margin-top: 8px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--ink);
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .actions,
+      button {
+        display: none;
+      }
+      .panel {
+        border: 1px solid #D9D3C7;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Shared Planning Hub · Family &amp; Personal Trips</div>
+      <h1>Family Travel Guide Blueprint</h1>
+      <p class="lead">
+        Fill out trip details below to build a custom prompt with your preferences, or copy the full master blueprint directly into Gemini.
+      </p>
+      <div class="badges" style="justify-content: center;">
+        <span class="badge">Kickoff Questions Included</span>
+        <span class="badge">Nearby &amp; Surrounding City Search</span>
+        <span class="badge">5+ Hotels + Reviews</span>
+        <span class="badge">Weather &amp; Link Rules</span>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="builder-heading">
+      <div class="panel-header">
+        <h2 id="builder-heading">1. Fill In Trip Details (Optional Quick Builder)</h2>
+      </div>
+      <p class="hint">
+        Enter what you know so far. Leave anything blank if you want the AI assistant to ask you about it first.
+      </p>
+
+      <form id="trip-form" class="grid">
+        <div class="field">
+          <label for="party">Travel Party &amp; Ages</label>
+          <input id="party" type="text" placeholder="e.g., 2 adults, kids ages 7 and 11; no stroller" />
+        </div>
+
+        <div class="field">
+          <label for="destination">Main Destination City</label>
+          <input id="destination" type="text" placeholder="e.g., Lisbon, Portugal" />
+        </div>
+
+        <div class="field">
+          <label for="dates">Dates &amp; Arrival / Departure Times</label>
+          <input id="dates" type="text" placeholder="e.g., May 10–15, 2027; arrive 11:00, depart 18:00" />
+        </div>
+
+        <div class="field">
+          <label for="surrounding">Nearby / Surrounding Cities</label>
+          <input id="surrounding" type="text" placeholder="e.g., Open to Sintra or Cascais; ask me what fits" />
+        </div>
+
+        <div class="field">
+          <label for="budget">Hotel Budget &amp; Currency</label>
+          <input id="budget" type="text" placeholder="e.g., $200–$320/night USD" />
+        </div>
+
+        <div class="field">
+          <label for="rooms">Rooms, Layout &amp; Location</label>
+          <input id="rooms" type="text" placeholder="e.g., 1 family suite or 2 rooms, near metro/park" />
+        </div>
+
+        <div class="field">
+          <label for="pacing">Pacing &amp; Transport</label>
+          <input id="pacing" type="text" placeholder="e.g., Mix of active &amp; relaxed; metro, walking, rideshare" />
+        </div>
+
+        <div class="field">
+          <label for="dining">Dining Budget &amp; Needs</label>
+          <input id="dining" type="text" placeholder="e.g., Mid-range; 1 special dinner; mild/kid-friendly food" />
+        </div>
+
+        <div class="field full">
+          <label for="interests">Interests, Dislikes &amp; Saved Links/Notes</label>
+          <textarea id="interests" placeholder="e.g., Love local food markets, parks, and hands-on museums; avoid heavy nightlife noise; paste map or Instagram notes here"></textarea>
+        </div>
+      </form>
+
+      <div class="actions">
+        <button type="button" class="accent" id="generate-btn">Generate Custom Prompt With My Answers</button>
+        <button type="button" class="secondary" id="copy-custom-btn">Copy Custom Prompt</button>
+        <button type="button" class="secondary" id="reset-btn">Clear Form</button>
+      </div>
+      <div class="status" id="custom-status"></div>
+      <textarea id="custom-output" class="output-box" readonly aria-label="Generated custom prompt"></textarea>
+    </section>
+
+    <section class="panel" aria-labelledby="master-heading">
+      <div class="panel-header">
+        <h2 id="master-heading">2. Full Master Blueprint Prompt</h2>
+        <button type="button" id="copy-master-btn">Copy Full Blueprint</button>
+      </div>
+      <p class="hint">
+        Copy and paste this complete blueprint into a new Gemini chat to start planning from scratch.
+      </p>
+      <div class="status" id="master-status"></div>
+      <pre id="master-prompt" class="output-box"># Family &amp; Personal Travel Guide Blueprint
+
+Prepare a customized travel guide designed to read cleanly on both mobile screens and printed paper. Follow the workflow, content order, tone, and visual rules below strictly.
+
+## 1. Ask First (Strict Rule)
+Before generating a guide, ask the following questions in a single message and wait for the user's response:
+
+1. **Travel Party &amp; Ages:** Who is traveling (solo, couple, family with kids, extended family), and what are everyone's ages? Note any strollers, mobility needs, nap windows, or sensory sensitivities.
+2. **Destination, Dates &amp; Times:** Which main city are you visiting, what are the travel dates, and what are the approximate arrival and departure times?
+3. **Hotel &amp; Lodging Preferences:**
+   * **Budget:** What is your nightly hotel budget (and currency), or total lodging budget for the trip?
+   * **Location:** Which neighborhood(s) or area(s) are preferred (or proximity requirements such as near transit, parks, family attractions, or day-trip stations)?
+   * **Room Count &amp; Layout:** How many rooms are needed, and what room configuration is preferred (for example, connecting rooms, a family suite, separate bedrooms, a crib or rollaway bed, or a kitchenette or balcony)?
+   * **Must-Haves &amp; Dealbreakers:** Any specific hotel features needed (such as a pool, breakfast included, elevator or step-free access, parking, or quiet rooms) or areas to avoid (such as noisy nightlife streets)?
+   * *(If lodging is already booked, ask for the neighborhood name only—no exact street address needed.)*
+4. **Familiarity:** Is this the first visit to the main city (and any nearby cities)?
+5. **Pacing:** Preferred pace—active/packed, slow/relaxed, or a mix of both?
+6. **Dining Budget &amp; Special Meals:** Meal budget per day/person, dietary needs or picky-eater notes, and whether a special dinner or family celebration meal is wanted.
+7. **Day Trips &amp; Local Transport:** Do you want day trips or side stops outside the main city? Preferred local transport—rideshare/taxi, rental car, public transit, or walking?
+8. **Surrounding &amp; Nearby Cities (Proactive Web Discovery):** Search the web for notable surrounding cities or nearby towns close to the destination city (for example, Sintra or Cascais near Lisbon, or Nara or Osaka near Kyoto). Surface strong nearby options tailored to the user's travel party, ages, and dates, and ask:
+   * Which nearby or surrounding cities—if any—do you want to visit during this trip (as a day trip or by splitting nights)?
+   * Do you prefer keeping the whole stay based in the main city, or adding a nearby stop with clear transit and a manageable pace?
+9. **Interests &amp; Dislikes:** Top interests and must-avoids (for example, local food markets, parks/playgrounds, hands-on museums, off-the-beaten-path architecture, or avoiding crowded tourist traps).
+10. **Saved Places (Maps &amp; Socials):** Share links or screenshots of your Google Maps lists from other cities to show taste, plus links or screenshots of saved Instagram posts/collections for this destination. *(If a link cannot be opened, state that clearly and ask for screenshots or place names instead.)*
+
+## 2. How to Work
+* **Search &amp; Vet Surrounding Cities:** Use web search to identify relevant surrounding cities or nearby towns around the destination city, especially when a traveler is unfamiliar with the area or visiting for the first time. Filter options by travel time, transit practicality, safety, and suitability for the traveler's ages, mobility/stroller needs, and pacing. Ask for confirmation before adding any surrounding city to the itinerary, then include weather, transport, safety, and booking notes for any approved surrounding city.
+* **Analyze Hotel Criteria &amp; Recommend 5+ Hotels:** Using the user's budget, room count, room type, location goals, surrounding-city plans, and travel party needs, research and recommend **at least 5 hotels** across suitable options or tiers. For each recommended hotel, state:
+  * Neighborhood, approximate nightly rate/tier, and room setup options (including how it handles the requested room count or family/group layout)
+  * Why it fits the trip's location, pacing, surrounding-city transit, and travelers
+  * **Tripadvisor and Google reviews:** Reference specific ratings or review scores and summarize recurring feedback from both platforms (for example, cleanliness, family friendliness, noise levels, breakfast, or service), marking any unverified review figure or rate as `"unverified, check before going."`
+  * Pros, trade-offs, and a Google Maps link
+* **Extract Preferences:** Analyze past lists to identify recurring tastes and find matching spots in the destination city and any approved surrounding cities.
+* **Integrate Saved Posts:** Extract every place from saved Instagram posts. Place suitable ones into daily itineraries, and list any omitted stops with a clear reason why they were excluded.
+* **Verify Practical Details:** Check opening days, hours, ticket prices, advance booking rules, hotel policies, transit schedules, and local public holidays. Place weekly markets on their operating days and never schedule closed venues.
+* **No Fabrications:** Never guess unverified facts. Mark uncertain details as `"unverified, check before going."`
+* **Geographical &amp; Family Pacing:** Group stops by neighborhood each day rather than crossing the city repeatedly. Keep arrival day and the next day light. Alternate high-energy days with slower or half-day plans, and leave buffer time around meals and rest windows when traveling with children.
+
+## 3. Safety &amp; Security
+* **Official Advisories:** Check current official travel advisories for the destination country, main city, and any surrounding cities visited.
+* **Day vs. Night Routing:** Schedule areas that are safe by day but risky after dark strictly during daytime hours. For evening stops (including returning from a surrounding city), state concrete return options (specific transit lines, last-train awareness, or rideshares) directly under the stop.
+* **Actionable Warnings:** Give practical guidance for busy markets, transit hubs, surrounding-city excursions, or sensitive areas—how to wear bags, keep phones secure, and which streets or zones to bypass.
+* **Party-Specific Adjustments:**
+  * For **families with kids**, include stroller/step-free notes, restroom access where relevant, safe play/break spots, and kid-welcoming restaurants.
+  * For **solo travelers**, avoid isolated late-night spots, favor lively central areas, and suggest comfortable solo dining options.
+* **Practical Safety Kit:** Include common tourist scams, trusted taxi/rideshare methods, local emergency numbers, and nearest consular/embassy contact details in the **Need to Know** section.
+
+## 4. Writing Style &amp; Tone
+* **Natural, Complete Sentences:** Write smooth, natural English in full sentences. Avoid keyword stuffing or telegraphic fragments. For every stop and hotel, explain **what it is**, **why it fits the trip**, and **what to watch out for**.
+* **Warm Local-Friend Voice:** Write like a helpful local friend—clear, practical, and welcoming. Match tone to the group (singular `"you"` for solo travelers; plural `"you"` or family-inclusive phrasing for groups/families).
+* **Strict Anti-Cliché &amp; Style Rules:** Do not use generic AI filler or hype words (*unforgettable, fascinating, breathtaking, unique, discover, awaits you, nestled, boasts, must-see*, or `"not only X but also Y"`). Avoid repetitive rule-of-three lists, em-dashes, exclamation marks, and emojis. Prioritize concrete facts (what is sold, best time to go, why it works) over praise.
+* **Local Glossary:** Define foreign terms, dishes, festivals, and venue types briefly the first time they appear.
+
+## 5. Dates &amp; Weather
+* **Full Calendar Dates:** Label days with full calendar dates (for example, `December 13, 2026, Sunday`), never `Day 1` or `Day 2`.
+* **Daily Weather Data:** Pull day-specific weather data (for the main city and any surrounding city visited that day) rather than repeating a single monthly average on every day:
+  * **Within 16 days of today:** Use the Open-Meteo forecast API for daily high/low temperatures (`°C`) and precipitation probability (`%`). Label forecasts more than 10 days out as `"long-range forecast, subject to change."`
+  * **More than 16 days out:** Use the Open-Meteo Archive API for the past 10 years on that date. Report 10-year day average (`°C`), night average (`°C`), count of years with more than `1mm` of rain, and coldest recorded night (`°C`) using this exact format:
+    `"Over the last 10 years on this date: Day Avg: [X]°C, Night Avg: [Y]°C; Rained in [Z] out of 10 years; Coldest recorded night: [W]°C. This is historical data, not a live forecast."`
+  * **Fallback:** If Open-Meteo is unavailable, note this and use the official local meteorological agency, weather.com, or AccuWeather. If daily 10-year data is unavailable, state the monthly average once in practical info rather than repeating it on every day header.
+* **Weather Links &amp; Citation:** Include working links in each daily header for `"Official Forecast"` (local meteorological agency) and `"10-Day Forecast"` (weather.com or AccuWeather). Cite the weather data source and retrieval date on the final page.
+* **Weather-Responsive Adjustments:** For high rain chance or cold nights, add nearby indoor backups for outdoor stops and evening clothing notes.
+
+## 6. Hyperlinks &amp; Link Verification
+* **Real HTML Links:** Format every link as a working `&lt;a href="https://..."&gt;` tag. Never use empty links, `#` anchors, or JavaScript links.
+* **Google Maps Format:** Format map links as `https://www.google.com/maps/search/?api=1&amp;query=[Location+Name,+City]` with URL-encoded spaces (`%20`) and special characters.
+* **PDF Link Integrity:** Render to PDF via headless Chrome or Playwright print output (do not rasterize pages to images or strip links). Verify link counts per page with a PDF parser (such as `pypdf`), ensure every calendar summary row links internally to its day's page, test at least 15 links manually, and report the total link count and number manually tested in the delivery message.
+
+## 7. Guide Structure (Exact Order)
+Begin each numbered section with a centered section divider page containing a small `SECTION N` label, a large section title, and a 1–2 sentence overview.
+
+* **Cover Page:** Centered layout. Top label: `Travel Booklet · [City]`. Main title: `[Month] [Country] Getaway`. One-sentence summary below. Travel dates at the bottom. No images, illustrations, or emojis on the cover.
+* **Calendar Summary:** Single-page overview table/list with date, daily theme (and surrounding city if applicable), pace color indicator, and weather summary. Each row links internally to that day's page.
+* **Section 1 — Neighborhood Map &amp; Hotel Selection:** Unscaled sketch-style neighborhood map showing key districts, main avenues, district icons, airport indicator, and north arrow, followed by **at least 5 hotel recommendations** tailored to the requested budget, room count, room type, location, and surrounding-city plans, including Tripadvisor and Google review ratings/highlights, room layout fit, pros/cons, and map links.
+* **Section 2 — Places to Book in Advance:** Chronological checklist ordered by earliest booking deadline first (including advance-ticket-only spots without reservations, plus key hotel booking/cancellation notes if not yet reserved). Each row includes an empty checkbox plus:
+  * Booking day and target time slot
+  * Hard booking deadline
+  * Direct booking link (or phone/email if unavailable online)
+  * Lead time and sell-out speed
+  * Exact booking choices (party size/ages, rooms/bedding, time, tour type, language)
+  * Price, deposit, and cancellation policy
+  * Backup plan (alternate date or similar venue/hotel)
+* **Section 3 — Daily Itinerary:** Start each day on a new page:
+  * **Header:** Large day-of-month number in a colored pace block on the left; full date and daily theme in the center; small custom line-art theme illustration on the right.
+  * **Quick Facts Grid (4 cells):** Departure Time, Pace (`Packed`, `Half-day`, `Relaxed`, `Travel`), Transport, and Weather (with `"Official Forecast"` and `"10-Day Forecast"` links).
+  * **Hourly Timeline:** Time on the left; stop name and full description on the right.
+  * **Link Chips:** Mandatory `"Map"` chip on every stop, plus official website or Instagram link where verified, and `"Ticket"`, `"Reservation"`, or `"Source Post"` chips where applicable. Never guess Instagram handles.
+  * **Context Boxes:** Borderless callout blocks at the bottom of the page when needed, labeled `Note`, `Reservation`, `Transport`, or `Safety` (or cultural context).
+* **Section 4 — Local Vocabulary:** Seasonal and city-specific glossary of terms, local festivals (with dates when applicable), dishes, and venue types (covering the main city and any surrounding city visited), with a 2–3 sentence explanation per entry.
+* **Section 5 — Instagram Saved Places Index:** Compact cards grouped by category showing scheduled date (or `"Not in Itinerary"` plus reason), place name, one-sentence description, and relevant links.
+* **Section 6 — Need to Know:** Airport-to-city and surrounding-city transfers, hotel/city safety &amp; family/solo tips, weather &amp; clothing, currency &amp; tipping, documents &amp; tap water safety, dining &amp; lodging budget notes, and **Eight Useful Phrases** (local phrase, pronunciation, and English meaning).
+
+## 8. Visual &amp; Graphic Design Style
+* **Editorial Magazine Aesthetic:** Clean paper-toned pages, generous margins/whitespace, centered headings, thin rules, and small wide-tracked uppercase labels. No heavy black borders, drop shadows, gradients, photos, or emojis.
+* **Color Palette:**
+  * Page background: `#F5F3EE` | Card background: `#FFFFFF` | Chip background: `#ECE8DF`
+  * Body text &amp; line art: `#26231F` | Labels: `#7A746B` | Dividers: `#D9D3C7`
+  * Maps, hours &amp; links: Dark Blue `#1E2B8F`
+  * Accents: Mustard `#C9B52E` | Lavender `#B9AFEF` | Blue `#6E93F2` | Coral `#FF7449` | Peach `#F6B48D`
+  * Pace colors: `Packed` = Coral | `Half-day` = Mustard | `Relaxed` = Lavender | `Travel` = Blue
+  * Link chips (`&lt;=12pt` pill): `Map` = `#ECE8DF` | `Instagram` = `#FFE2D6` | `Source Post` = `#F2ECC4` | `Web/Ticket/Reservation` = `#E3E1FB`
+* **Typography &amp; Art:** Use Google Sans (or state the closest clean sans-serif font used). Medium-weight titles with slightly tight tracking; small uppercase labels with wide tracking. Pair simple dark-ink line drawings with one or two slightly offset solid color blocks underneath. Draw the neighborhood map in dark blue ink on a light beige panel with organic avenue curves, bold dark blue uppercase district labels, small icons, and a north arrow. Keep day cards borderless white with slightly rounded corners, separated quick-facts rows, light dividers between stops with dark blue timestamps, borderless context boxes with colored labels (`Reservation` = Coral, `Transport` = Blue, `Safety` = Dark Blue, `Note` = Dark Mustard), and thin-line rows for checklists and glossaries.
+
+## 9. Export &amp; Verification Rules
+* **Format &amp; Encoding:** A4 portrait with generous margins and full UTF-8 support so special characters (such as `ş, ğ, ı, İ, ö, ü, ç`) render cleanly.
+* **Page-Break Hygiene:** Prevent individual stop descriptions or booking checklist items from splitting mid-item across page breaks.
+* **HTML Fallback:** If direct PDF compilation is unavailable, output a complete print-ready HTML file that can be saved as a PDF from Chrome.</pre>
+    </section>
+  </div>
+
+  <script>
+    const masterText = document.getElementById("master-prompt").textContent;
+    const customOutput = document.getElementById("custom-output");
+    const customStatus = document.getElementById("custom-status");
+    const masterStatus = document.getElementById("master-status");
+
+    function val(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function buildCustomPrompt() {
+      const answers = [
+        ["Travel Party & Ages", val("party")],
+        ["Main Destination City", val("destination")],
+        ["Dates & Arrival / Departure Times", val("dates")],
+        ["Surrounding / Nearby Cities", val("surrounding")],
+        ["Hotel Budget & Currency", val("budget")],
+        ["Rooms, Layout & Location", val("rooms")],
+        ["Pacing & Transport", val("pacing")],
+        ["Dining Budget & Needs", val("dining")],
+        ["Interests, Dislikes & Saved Links/Notes", val("interests")]
+      ];
+
+      const provided = answers.filter(([, v]) => v.length > 0);
+      const missing = answers.filter(([, v]) => v.length === 0).map(([k]) => k);
+
+      let summaryBlock = "My Initial Trip Answers:\n";
+      if (provided.length === 0) {
+        summaryBlock += "- None provided yet. Please ask me all kickoff questions first.\n";
+      } else {
+        for (const [k, v] of provided) {
+          summaryBlock += `- ${k}: ${v}\n`;
+        }
+      }
+
+      if (missing.length > 0) {
+        summaryBlock += `\nPlease still ask me about these remaining kickoff items (plus any nearby surrounding cities you recommend after searching): ${missing.join(", ")}.\n`;
+      }
+
+      return `${masterText}\n\n---\n\n${summaryBlock}`;
+    }
+
+    async function copyText(text, statusEl, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        statusEl.textContent = `${label} copied to clipboard.`;
+      } catch {
+        statusEl.textContent = `Could not auto-copy—select and copy from the box below.`;
+      }
+    }
+
+    document.getElementById("generate-btn").addEventListener("click", () => {
+      customOutput.value = buildCustomPrompt();
+      customStatus.textContent = "Custom prompt generated.";
+    });
+
+    document.getElementById("copy-custom-btn").addEventListener("click", () => {
+      if (!customOutput.value.trim()) {
+        customOutput.value = buildCustomPrompt();
+      }
+      copyText(customOutput.value, customStatus, "Custom prompt");
+    });
+
+    document.getElementById("copy-master-btn").addEventListener("click", () => {
+      copyText(masterText, masterStatus, "Full master blueprint");
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      document.getElementById("trip-form").reset();
+      customOutput.value = "";
+      customStatus.textContent = "Form cleared.";
+    });
+
+    customOutput.value = buildCustomPrompt();
+  </script>
+</body>
+</html>
